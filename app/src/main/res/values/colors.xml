@@ -2,4 +2,14 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- A deep green for The Liberties, with a warm brick-orange accent -->
+    <color name="liberties_green">#1F6B52</color>
+    <color name="liberties_green_dark">#0B3D2E</color>
+    <color name="liberties_green_light">#CDEBDD</color>
+    <color name="brick">#B4532A</color>
+    <color name="brick_light">#FBE3D6</color>
+    <color name="page_background">#F7F5F0</color>
+    <color name="text_secondary">#5F625E</color>
+    <color name="danger">#B3261E</color>
 </resources>

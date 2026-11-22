@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The categories used for filtering. Change this list to add new ones. -->
+    <string-array name="categories">
+        <item>Community Class</item>
+        <item>Arts &amp; Culture</item>
+        <item>Music</item>
+        <item>Sport &amp; Fitness</item>
+        <item>Family &amp; Kids</item>
+        <item>Food &amp; Market</item>
+        <item>Health &amp; Wellbeing</item>
+        <item>Local Business</item>
+        <item>Support Service</item>
+    </string-array>
+</resources>
