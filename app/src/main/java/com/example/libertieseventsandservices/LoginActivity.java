@@ -39,9 +39,12 @@ public class LoginActivity extends AppCompatActivity {
         passwordInput = findViewById(R.id.passwordInput);
         progressBar = findViewById(R.id.progressBar);
         Button loginButton = findViewById(R.id.loginButton);
+        Button registerButton = findViewById(R.id.registerButton);
         TextView forgotPasswordText = findViewById(R.id.forgotPasswordText);
 
         loginButton.setOnClickListener(v -> login());
+        registerButton.setOnClickListener(v ->
+                startActivity(new Intent(this, RegisterActivity.class)));
         forgotPasswordText.setOnClickListener(v -> resetPassword());
     }
 

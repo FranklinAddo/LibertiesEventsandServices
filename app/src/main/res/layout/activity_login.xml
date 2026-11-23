@@ -73,6 +73,14 @@
             android:layout_marginTop="20dp"
             android:text="Log in" />
 
+        <Button
+            android:id="@+id/registerButton"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="8dp"
+            android:text="Create an account" />
+
         <TextView
             android:id="@+id/forgotPasswordText"
             android:layout_width="wrap_content"
