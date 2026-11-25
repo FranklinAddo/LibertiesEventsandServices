@@ -28,6 +28,7 @@
 
         <activity android:name=".RegisterActivity" />
         <activity android:name=".MainActivity" />
+        <activity android:name=".EventDetailActivity" />
     </application>
 
 </manifest>

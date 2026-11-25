@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/typeText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAllCaps="true"
+            android:textColor="@color/brick"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/titleText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="?attr/textAppearanceHeadlineSmall"
+            android:textStyle="bold" />
+
+        <TextView style="@style/DetailLabel" android:text="WHEN" />
+        <TextView android:id="@+id/whenText" style="@style/DetailValue" />
+        <TextView
+            android:id="@+id/scheduleText"
+            style="@style/DetailValue"
+            android:textColor="@color/liberties_green"
+            android:visibility="gone" />
+
+        <TextView style="@style/DetailLabel" android:text="WHERE" />
+        <TextView android:id="@+id/whereText" style="@style/DetailValue" />
+
+        <TextView style="@style/DetailLabel" android:text="ORGANISER" />
+        <TextView android:id="@+id/organiserText" style="@style/DetailValue" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView style="@style/DetailLabel" android:text="PRICE" />
+                <TextView android:id="@+id/priceText" style="@style/DetailValue" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView style="@style/DetailLabel" android:text="PLACES" />
+                <TextView android:id="@+id/spacesText" style="@style/DetailValue" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView style="@style/DetailLabel" android:text="ABOUT" />
+        <TextView
+            android:id="@+id/descriptionText"
+            style="@style/DetailValue"
+            android:lineSpacingExtra="4dp" />
+
+        <!-- Main action -->
+        <Button
+            android:id="@+id/calendarButton"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="24dp"
+            android:text="Add to my phone\'s calendar" />
+
+        <Button
+            android:id="@+id/directionsButton"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="Get directions" />
+
+        <Button
+            android:id="@+id/shareButton"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="Share with a friend" />
+
+        <!-- Only visible to admins -->
+        <LinearLayout
+            android:id="@+id/adminSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@color/brick_light"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Admin tools"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/deleteButton"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Delete this event"
+                android:textColor="@color/danger" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

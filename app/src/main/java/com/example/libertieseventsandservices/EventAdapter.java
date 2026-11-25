@@ -1,5 +1,6 @@
 package com.example.libertieseventsandservices;
 
+import android.content.Intent;
 import android.location.Location;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -15,7 +16,7 @@ import java.util.Locale;
 
 import com.example.libertieseventsandservices.model.Event;
 
-/** Shows a list of events as cards. */
+/** Shows a list of events as cards. Used by the List, Calendar and Me screens. */
 public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHolder> {
 
     private List<Event> events = new ArrayList<>();
@@ -61,6 +62,12 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         holder.placeText.setText(place);
         holder.priceText.setText(Utils.formatPrice(event.price));
 
+        // Tap a card to open its details
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent = new Intent(v.getContext(), EventDetailActivity.class);
+            intent.putExtra("eventId", event.id);
+            v.getContext().startActivity(intent);
+        });
     }
 
     @Override
