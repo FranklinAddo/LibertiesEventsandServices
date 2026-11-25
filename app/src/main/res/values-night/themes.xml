@@ -1,7 +1,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- The app keeps its light Liberties colours in dark mode too, so text stays readable
          on the light page and card colours. -->
-    <style name="Base.Theme.LibertiesEventsAndServices" parent="Theme.Material3.Light.DarkActionBar">
+    <style name="Base.Theme.LibertiesEventsAndServices" parent="Theme.Material3.Light">
         <item name="colorPrimary">@color/liberties_green</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorPrimaryContainer">@color/liberties_green_light</item>
@@ -9,5 +9,7 @@
         <item name="colorSecondary">@color/brick</item>
         <item name="colorSecondaryContainer">@color/brick_light</item>
         <item name="android:colorBackground">@color/page_background</item>
+        <item name="actionBarStyle">@style/LibertiesActionBar</item>
+        <item name="actionBarTheme">@style/ThemeOverlay.Material3.Dark.ActionBar</item>
     </style>
 </resources>

@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme: light Material 3 with a top app bar that shows each screen's title -->
-    <style name="Base.Theme.LibertiesEventsAndServices" parent="Theme.Material3.Light.DarkActionBar">
+    <style name="Base.Theme.LibertiesEventsAndServices" parent="Theme.Material3.Light">
         <item name="colorPrimary">@color/liberties_green</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorPrimaryContainer">@color/liberties_green_light</item>
@@ -8,6 +8,13 @@
         <item name="colorSecondary">@color/brick</item>
         <item name="colorSecondaryContainer">@color/brick_light</item>
         <item name="android:colorBackground">@color/page_background</item>
+        <!-- Green top bar with white title text -->
+        <item name="actionBarStyle">@style/LibertiesActionBar</item>
+        <item name="actionBarTheme">@style/ThemeOverlay.Material3.Dark.ActionBar</item>
+    </style>
+
+    <style name="LibertiesActionBar" parent="Widget.Material3.ActionBar.Solid">
+        <item name="background">@color/liberties_green</item>
     </style>
 
     <style name="Theme.LibertiesEventsAndServices" parent="Base.Theme.LibertiesEventsAndServices" />
