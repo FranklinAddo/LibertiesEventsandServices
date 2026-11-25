@@ -15,8 +15,8 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.example.libertieseventsandservices.model.AppUser;
 
 /**
- * The home screen. A bottom navigation bar switches between the app's main tabs.
- * For now there is just the "Me" tab - more tabs are added in the next steps.
+ * The home screen. A bottom navigation bar switches between the app's main tabs:
+ * "What's on" (the event list) and "Me" (profile). More tabs are added in the next steps.
  */
 public class MainActivity extends AppCompatActivity {
 
@@ -41,7 +41,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         if (savedInstanceState == null) {
-            showScreen(bottomNav.getMenu().findItem(R.id.nav_profile));
+            showScreen(bottomNav.getMenu().findItem(R.id.nav_list));
         } else {
             setTitle(bottomNav.getMenu().findItem(bottomNav.getSelectedItemId()).getTitle());
         }
@@ -51,7 +51,12 @@ public class MainActivity extends AppCompatActivity {
 
     /** Swaps the fragment in the middle of the screen. */
     private void showScreen(MenuItem item) {
-        Fragment fragment = new ProfileFragment();
+        Fragment fragment;
+        if (item.getItemId() == R.id.nav_profile) {
+            fragment = new ProfileFragment();
+        } else {
+            fragment = new EventListFragment();
+        }
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.fragmentContainer, fragment)
                 .commit();
