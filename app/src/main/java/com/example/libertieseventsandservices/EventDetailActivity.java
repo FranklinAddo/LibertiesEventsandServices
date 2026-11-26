@@ -6,31 +6,37 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.provider.CalendarContract;
 import android.view.View;
+import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.snackbar.Snackbar;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.WriteBatch;
 
 import com.example.libertieseventsandservices.model.Event;
+import com.example.libertieseventsandservices.model.Subscription;
 
-/**
- * Shows everything about one event. Users can add it to their phone's calendar,
- * get directions and share it. Admins can also delete the event.
- */
+// Shows everything about one event.
+// Users can subscribe (and get a reminder), add it to their phone's calendar,
+// get directions and share it. Admins also get a delete button.
 public class EventDetailActivity extends AppCompatActivity {
 
     private FirebaseFirestore db;
     private String uid;
     private String eventId;
     private Event event;
+    private boolean isSubscribed = false;
 
     private TextView typeText, titleText, whenText, scheduleText, whereText,
             organiserText, priceText, spacesText, descriptionText;
+    private Button subscribeButton;
     private View adminSection;
 
     @Override
@@ -60,7 +66,13 @@ public class EventDetailActivity extends AppCompatActivity {
         priceText = findViewById(R.id.priceText);
         spacesText = findViewById(R.id.spacesText);
         descriptionText = findViewById(R.id.descriptionText);
+        subscribeButton = findViewById(R.id.subscribeButton);
         adminSection = findViewById(R.id.adminSection);
+
+        // same button does both, depending on if they're already subscribed
+        subscribeButton.setOnClickListener(v -> {
+            if (isSubscribed) unsubscribe(); else subscribe();
+        });
 
         findViewById(R.id.calendarButton).setOnClickListener(v -> addToPhoneCalendar());
         findViewById(R.id.directionsButton).setOnClickListener(v -> openDirections());
@@ -80,6 +92,7 @@ public class EventDetailActivity extends AppCompatActivity {
                         return;
                     }
                     showEvent();
+                    checkSubscription();
                     checkIfAdmin();
                 })
                 .addOnFailureListener(e ->
@@ -122,9 +135,91 @@ public class EventDetailActivity extends AppCompatActivity {
         });
     }
 
-    // ---------- Implicit intents: calendar, maps, share ----------
+    // ---------- subscribing ----------
 
-    /** Opens the phone's calendar app with the event filled in. */
+    // the subscription doc id is userId_eventId, so each person can only subscribe once
+    private String subscriptionId() {
+        return uid + "_" + eventId;
+    }
+
+    // if the doc exists they're already subscribed
+    private void checkSubscription() {
+        db.collection("subscriptions").document(subscriptionId()).get()
+                .addOnSuccessListener(doc -> {
+                    isSubscribed = doc.exists();
+                    updateSubscribeButton();
+                });
+    }
+
+    private void updateSubscribeButton() {
+        boolean full = event.capacity > 0 && event.subscriberCount >= event.capacity;
+        if (isSubscribed) {
+            subscribeButton.setText("Unsubscribe");
+            subscribeButton.setEnabled(true);
+        } else if (full) {
+            subscribeButton.setText("Fully booked");
+            subscribeButton.setEnabled(false);
+        } else {
+            subscribeButton.setText("Subscribe & remind me");
+            subscribeButton.setEnabled(true);
+        }
+    }
+
+    private void subscribe() {
+        subscribeButton.setEnabled(false);
+        Subscription subscription = new Subscription(uid, eventId, event.title, event.startTime);
+
+        // using a batch so both changes save together - either both work or neither does.
+        // that way the "people going" count can't get out of sync with the subscriptions
+        WriteBatch batch = db.batch();
+        batch.set(db.collection("subscriptions").document(subscriptionId()), subscription);
+        batch.update(db.collection("events").document(eventId),
+                "subscriberCount", FieldValue.increment(1));
+
+        batch.commit()
+                .addOnSuccessListener(unused -> {
+                    isSubscribed = true;
+                    event.subscriberCount++;
+                    showEvent();
+                    updateSubscribeButton();
+                    ReminderHelper.scheduleReminder(this, event);
+                    // snackbar with a shortcut to add it to the calendar too
+                    Snackbar.make(subscribeButton, "Subscribed! We'll remind you 1 hour before.",
+                                    Snackbar.LENGTH_LONG)
+                            .setAction("Add to calendar", v -> addToPhoneCalendar())
+                            .show();
+                })
+                .addOnFailureListener(e -> {
+                    updateSubscribeButton();
+                    Toast.makeText(this, "Could not subscribe: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                });
+    }
+
+    private void unsubscribe() {
+        subscribeButton.setEnabled(false);
+        WriteBatch batch = db.batch();
+        batch.delete(db.collection("subscriptions").document(subscriptionId()));
+        batch.update(db.collection("events").document(eventId),
+                "subscriberCount", FieldValue.increment(-1));
+
+        batch.commit()
+                .addOnSuccessListener(unused -> {
+                    isSubscribed = false;
+                    event.subscriberCount = Math.max(0, event.subscriberCount - 1);
+                    showEvent();
+                    updateSubscribeButton();
+                    ReminderHelper.cancelReminder(this, eventId);   // no reminder anymore
+                    Toast.makeText(this, "Unsubscribed", Toast.LENGTH_SHORT).show();
+                })
+                .addOnFailureListener(e -> {
+                    updateSubscribeButton();
+                    Toast.makeText(this, "Could not unsubscribe", Toast.LENGTH_SHORT).show();
+                });
+    }
+
+    // ---------- implicit intents: calendar, maps, share (like in Lab 2) ----------
+
+    // opens the phone's calendar app with the event already filled in
     private void addToPhoneCalendar() {
         if (event == null) return;
         Intent intent = new Intent(Intent.ACTION_INSERT)
@@ -141,7 +236,7 @@ public class EventDetailActivity extends AppCompatActivity {
         tryToStart(intent, "No calendar app found");
     }
 
-    /** Opens Google Maps (or another maps app) at the event's location. */
+    // opens google maps (or whatever maps app they have) at the event location
     private void openDirections() {
         if (event == null) return;
         Uri uri = Uri.parse("geo:" + event.latitude + "," + event.longitude
@@ -149,7 +244,7 @@ public class EventDetailActivity extends AppCompatActivity {
         tryToStart(new Intent(Intent.ACTION_VIEW, uri), "No maps app found");
     }
 
-    /** Lets the user send the event to a friend (WhatsApp, SMS, email...). */
+    // lets the user send the event to a friend (whatsapp, sms, email...)
     private void shareEvent() {
         if (event == null) return;
         String text = event.title + "\n" + Utils.formatDate(event.startTime) + "\n" + event.address
@@ -168,7 +263,7 @@ public class EventDetailActivity extends AppCompatActivity {
         }
     }
 
-    // ---------- Admin ----------
+    // ---------- admin only ----------
 
     private void confirmDelete() {
         new AlertDialog.Builder(this)

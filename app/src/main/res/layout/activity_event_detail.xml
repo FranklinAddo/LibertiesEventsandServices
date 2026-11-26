@@ -73,12 +73,20 @@
             android:lineSpacingExtra="4dp" />
 
         <!-- Main action -->
+        <!-- main action, filled button so it stands out -->
+        <Button
+            android:id="@+id/subscribeButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:text="Subscribe &amp; remind me" />
+
         <Button
             android:id="@+id/calendarButton"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="52dp"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="8dp"
             android:text="Add to my phone\'s calendar" />
 
         <Button

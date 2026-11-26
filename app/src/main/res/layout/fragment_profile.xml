@@ -37,7 +37,7 @@
             android:textSize="13sp"
             android:textStyle="bold" />
 
-        <!-- Only visible to admins -->
+        <!-- only admins see this card -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/adminCard"
             style="@style/Widget.Material3.CardView.Filled"
@@ -64,7 +64,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="You are an administrator. Use the button below to load example Liberties events into the database." />
+                    android:text="Use the \'Add event\' button on What\'s on to publish events, or load some example ones below." />
 
                 <Button
                     android:id="@+id/sampleDataButton"
@@ -75,6 +75,30 @@
                     android:text="Add sample Liberties events" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="My subscriptions"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/emptyText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            android:text="You haven\'t subscribed to anything yet. Open an event and tap \'Subscribe &amp; remind me\'."
+            android:textColor="@color/text_secondary"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/subscriptionsRecycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false" />
 
         <Button
             android:id="@+id/logoutButton"

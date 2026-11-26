@@ -4,6 +4,8 @@
 
     <!-- Firebase needs the internet -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- for the reminder notifications -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:allowBackup="true"
@@ -32,6 +34,11 @@
         <activity
             android:name=".AddEventActivity"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- gets the alarm and shows the reminder notification -->
+        <receiver
+            android:name=".ReminderReceiver"
+            android:exported="false" />
     </application>
 
 </manifest>

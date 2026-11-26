@@ -1,11 +1,16 @@
 package com.example.libertieseventsandservices;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -35,6 +40,10 @@ public class MainActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_main);
+
+        // needed for the event reminders
+        ReminderHelper.createNotificationChannel(this);
+        askForNotificationPermission();
 
         addEventButton = findViewById(R.id.addEventButton);
         addEventButton.setOnClickListener(v ->
@@ -82,5 +91,15 @@ public class MainActivity extends AppCompatActivity {
                     // only show the add button to admins
                     addEventButton.setVisibility(CurrentUser.isAdmin ? View.VISIBLE : View.GONE);
                 });
+    }
+
+    // Android 13+ asks the user before an app can show notifications
+    private void askForNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this,
+                    new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
+        }
     }
 }
