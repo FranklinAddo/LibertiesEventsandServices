@@ -29,6 +29,9 @@
         <activity android:name=".RegisterActivity" />
         <activity android:name=".MainActivity" />
         <activity android:name=".EventDetailActivity" />
+        <activity
+            android:name=".AddEventActivity"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

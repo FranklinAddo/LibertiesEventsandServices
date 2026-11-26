@@ -3,30 +3,32 @@ package com.example.libertieseventsandservices;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.MenuItem;
+import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 import com.example.libertieseventsandservices.model.AppUser;
 
-/**
- * The home screen. A bottom navigation bar switches between the app's main tabs:
- * "What's on" (the event list) and "Me" (profile). More tabs are added in the next steps.
- */
+// Home screen of the app. The bottom bar switches between the tabs
+// ("What's on" and "Me" for now). Admins also get an Add event button.
 public class MainActivity extends AppCompatActivity {
+
+    private ExtendedFloatingActionButton addEventButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        // if nobody is logged in send them back to the login screen
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         if (user == null) {
-            // Not logged in - go back to the login screen
             startActivity(new Intent(this, LoginActivity.class));
             finish();
             return;
@@ -34,12 +36,17 @@ public class MainActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_main);
 
+        addEventButton = findViewById(R.id.addEventButton);
+        addEventButton.setOnClickListener(v ->
+                startActivity(new Intent(this, AddEventActivity.class)));
+
         BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
         bottomNav.setOnItemSelectedListener(item -> {
             showScreen(item);
             return true;
         });
 
+        // first time in -> show What's on. After a rotation just put the title back
         if (savedInstanceState == null) {
             showScreen(bottomNav.getMenu().findItem(R.id.nav_list));
         } else {
@@ -49,7 +56,7 @@ public class MainActivity extends AppCompatActivity {
         loadUserRole(user.getUid());
     }
 
-    /** Swaps the fragment in the middle of the screen. */
+    // swaps the fragment in the middle of the screen depending on which tab was tapped
     private void showScreen(MenuItem item) {
         Fragment fragment;
         if (item.getItemId() == R.id.nav_profile) {
@@ -63,7 +70,7 @@ public class MainActivity extends AppCompatActivity {
         setTitle(item.getTitle());
     }
 
-    /** Reads users/{uid} to find out if this person is an admin. */
+    // reads users/{uid} from Firestore to check if this person is an admin
     private void loadUserRole(String uid) {
         FirebaseFirestore.getInstance().collection("users").document(uid).get()
                 .addOnSuccessListener(doc -> {
@@ -72,6 +79,8 @@ public class MainActivity extends AppCompatActivity {
                         CurrentUser.name = appUser.name;
                         CurrentUser.isAdmin = "admin".equals(appUser.role);
                     }
+                    // only show the add button to admins
+                    addEventButton.setVisibility(CurrentUser.isAdmin ? View.VISIBLE : View.GONE);
                 });
     }
 }
