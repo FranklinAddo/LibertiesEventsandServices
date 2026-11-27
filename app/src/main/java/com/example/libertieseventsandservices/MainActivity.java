@@ -22,7 +22,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.example.libertieseventsandservices.model.AppUser;
 
 // Home screen of the app. The bottom bar switches between the tabs
-// ("What's on" and "Me" for now). Admins also get an Add event button.
+// ("What's on", "Map" and "Me" so far). Admins also get an Add event button.
 public class MainActivity extends AppCompatActivity {
 
     private ExtendedFloatingActionButton addEventButton;
@@ -68,7 +68,10 @@ public class MainActivity extends AppCompatActivity {
     // swaps the fragment in the middle of the screen depending on which tab was tapped
     private void showScreen(MenuItem item) {
         Fragment fragment;
-        if (item.getItemId() == R.id.nav_profile) {
+        int id = item.getItemId();
+        if (id == R.id.nav_map) {
+            fragment = new EventMapFragment();
+        } else if (id == R.id.nav_profile) {
             fragment = new ProfileFragment();
         } else {
             fragment = new EventListFragment();

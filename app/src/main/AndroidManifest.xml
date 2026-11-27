@@ -6,6 +6,9 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- for the reminder notifications -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- for the blue dot on the map and the near me filter -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
         android:allowBackup="true"
@@ -16,6 +19,13 @@
         android:roundIcon="@drawable/ic_app"
         android:supportsRtl="true"
         android:theme="@style/Theme.LibertiesEventsAndServices">
+
+        <!-- google maps key (same as lecture 6). The value comes from local.properties
+             (see app/build.gradle.kts) so the actual key doesn't end up on github -->
+        <meta-data
+            android:name="com.google.android.maps.v2.API_KEY"
+            android:value="${MAPS_API_KEY}" />
+
         <!-- Login is the first screen people see -->
         <activity
             android:name=".LoginActivity"
