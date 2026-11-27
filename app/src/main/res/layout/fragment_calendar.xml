@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- bottom padding so the Add event button doesn't cover the last card -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:paddingBottom="88dp">
+
+        <CalendarView
+            android:id="@+id/calendarView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <!-- list of the next days that have events -->
+        <TextView
+            android:id="@+id/comingUpText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/brick_light"
+            android:padding="10dp"
+            android:textColor="@color/brick"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/dayTitleText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/emptyText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="16dp"
+            android:paddingBottom="16dp"
+            android:text="Nothing on this day. Pick another date above."
+            android:textColor="@color/text_secondary"
+            android:visibility="gone" />
+
+        <!-- nestedScrollingEnabled false so it scrolls together with the calendar -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/dayEventsRecycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

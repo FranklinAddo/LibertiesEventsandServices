@@ -22,7 +22,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.example.libertieseventsandservices.model.AppUser;
 
 // Home screen of the app. The bottom bar switches between the tabs
-// ("What's on", "Map" and "Me" so far). Admins also get an Add event button.
+// (What's on, Map, Calendar and Me). Admins also get an Add event button.
 public class MainActivity extends AppCompatActivity {
 
     private ExtendedFloatingActionButton addEventButton;
@@ -71,6 +71,8 @@ public class MainActivity extends AppCompatActivity {
         int id = item.getItemId();
         if (id == R.id.nav_map) {
             fragment = new EventMapFragment();
+        } else if (id == R.id.nav_calendar) {
+            fragment = new CalendarFragment();
         } else if (id == R.id.nav_profile) {
             fragment = new ProfileFragment();
         } else {
