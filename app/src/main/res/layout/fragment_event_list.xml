@@ -24,7 +24,7 @@
             android:inputType="text" />
     </com.google.android.material.textfield.TextInputLayout>
 
-    <!-- Category chips are added in code -->
+    <!-- category chips get added in code (EventListFragment) -->
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -39,6 +39,28 @@
             app:singleLine="true"
             app:singleSelection="true" />
     </HorizontalScrollView>
+
+    <!-- near me switch + how far -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/nearMeSwitch"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="Near me  "
+            android:textSize="16sp" />
+
+        <Spinner
+            android:id="@+id/radiusSpinner"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:contentDescription="Distance from me" />
+    </LinearLayout>
 
     <TextView
         android:id="@+id/resultCountText"
@@ -66,7 +88,7 @@
             android:layout_gravity="center"
             android:gravity="center"
             android:padding="32dp"
-            android:text="Nothing matches yet.\nTry another category or search word."
+            android:text="Nothing matches yet.\nTry another category or a bigger distance."
             android:textColor="@color/text_secondary"
             android:textSize="16sp"
             android:visibility="gone" />
