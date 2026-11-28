@@ -36,7 +36,7 @@ public class EventDetailActivity extends AppCompatActivity {
 
     private TextView typeText, titleText, whenText, scheduleText, whereText,
             organiserText, priceText, spacesText, descriptionText;
-    private Button subscribeButton;
+    private Button subscribeButton, createSurveyButton;
     private View adminSection;
 
     @Override
@@ -67,6 +67,7 @@ public class EventDetailActivity extends AppCompatActivity {
         spacesText = findViewById(R.id.spacesText);
         descriptionText = findViewById(R.id.descriptionText);
         subscribeButton = findViewById(R.id.subscribeButton);
+        createSurveyButton = findViewById(R.id.createSurveyButton);
         adminSection = findViewById(R.id.adminSection);
 
         // same button does both, depending on if they're already subscribed
@@ -77,10 +78,18 @@ public class EventDetailActivity extends AppCompatActivity {
         findViewById(R.id.calendarButton).setOnClickListener(v -> addToPhoneCalendar());
         findViewById(R.id.directionsButton).setOnClickListener(v -> openDirections());
         findViewById(R.id.shareButton).setOnClickListener(v -> shareEvent());
-        findViewById(R.id.createSurveyButton).setOnClickListener(v -> openScreen(CreateSurveyActivity.class));
+        createSurveyButton.setOnClickListener(v -> openScreen(CreateSurveyActivity.class));
         findViewById(R.id.deleteButton).setOnClickListener(v -> confirmDelete());
+    }
 
-        loadEvent();
+    // loading in onResume instead of onCreate, so when the admin comes back
+    // from making a survey the page picks up that the event has one now
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (eventId != null && uid != null) {
+            loadEvent();
+        }
     }
 
     private void loadEvent() {
@@ -127,6 +136,9 @@ public class EventDetailActivity extends AppCompatActivity {
             spacesText.setText(event.subscriberCount + " people going");
         }
         descriptionText.setText(event.description);
+
+        // only one survey per event, so hide the create button once it has one
+        createSurveyButton.setVisibility(event.hasSurvey ? View.GONE : View.VISIBLE);
     }
 
     private void checkIfAdmin() {

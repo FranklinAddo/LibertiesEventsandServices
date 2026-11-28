@@ -1,6 +1,7 @@
 package com.example.libertieseventsandservices;
 
 import android.os.Bundle;
+import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.RadioGroup;
 import android.widget.TextView;
@@ -9,15 +10,18 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.WriteBatch;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import com.example.libertieseventsandservices.model.Survey;
 import com.example.libertieseventsandservices.model.SurveyQuestion;
 
 // Admin screen for writing the feedback survey for an event.
 // Each question is either a 1-5 star rating or a written answer.
-// For now the questions are only kept in a list here - saving to firestore is the next step.
+// When the admin publishes it, it gets saved to firestore at surveys/{eventId}.
 public class CreateSurveyActivity extends AppCompatActivity {
 
     private final List<SurveyQuestion> questions = new ArrayList<>();
@@ -27,6 +31,7 @@ public class CreateSurveyActivity extends AppCompatActivity {
     private RadioGroup answerTypeGroup;
     private LinearLayout questionsContainer;
     private TextView noQuestionsText;
+    private Button saveButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,9 +51,11 @@ public class CreateSurveyActivity extends AppCompatActivity {
         answerTypeGroup = findViewById(R.id.answerTypeGroup);
         questionsContainer = findViewById(R.id.questionsContainer);
         noQuestionsText = findViewById(R.id.noQuestionsText);
+        saveButton = findViewById(R.id.saveSurveyButton);
 
         findViewById(R.id.addQuestionButton).setOnClickListener(v -> addTypedQuestion());
         findViewById(R.id.standardQuestionsButton).setOnClickListener(v -> addStandardQuestions());
+        saveButton.setOnClickListener(v -> saveSurvey());
     }
 
     // adds whatever the admin typed in the box as a new question
@@ -98,6 +105,32 @@ public class CreateSurveyActivity extends AppCompatActivity {
             });
             questionsContainer.addView(row);
         }
+    }
+
+    // saves the survey AND sets hasSurvey = true on the event, in one batch so both happen together.
+    // the survey doc uses the event id as its id, so there's only ever one survey per event
+    private void saveSurvey() {
+        if (questions.isEmpty()) {
+            Toast.makeText(this, "Add at least one question", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        saveButton.setEnabled(false);   // stops it being saved twice by double tapping
+
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        Survey survey = new Survey(eventId, eventTitle, questions);
+
+        WriteBatch batch = db.batch();
+        batch.set(db.collection("surveys").document(eventId), survey);
+        batch.update(db.collection("events").document(eventId), "hasSurvey", true);
+        batch.commit()
+                .addOnSuccessListener(unused -> {
+                    Toast.makeText(this, "Survey published", Toast.LENGTH_SHORT).show();
+                    finish();
+                })
+                .addOnFailureListener(e -> {
+                    saveButton.setEnabled(true);
+                    Toast.makeText(this, "Could not save survey: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                });
     }
 
     // back arrow at the top
