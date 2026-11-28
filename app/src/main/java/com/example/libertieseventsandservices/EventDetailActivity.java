@@ -25,7 +25,7 @@ import com.example.libertieseventsandservices.model.Subscription;
 
 // Shows everything about one event.
 // Users can subscribe (and get a reminder), add it to their phone's calendar,
-// get directions and share it. Admins also get a delete button.
+// get directions and share it. Admins also get buttons to make a survey and delete the event.
 public class EventDetailActivity extends AppCompatActivity {
 
     private FirebaseFirestore db;
@@ -77,6 +77,7 @@ public class EventDetailActivity extends AppCompatActivity {
         findViewById(R.id.calendarButton).setOnClickListener(v -> addToPhoneCalendar());
         findViewById(R.id.directionsButton).setOnClickListener(v -> openDirections());
         findViewById(R.id.shareButton).setOnClickListener(v -> shareEvent());
+        findViewById(R.id.createSurveyButton).setOnClickListener(v -> openScreen(CreateSurveyActivity.class));
         findViewById(R.id.deleteButton).setOnClickListener(v -> confirmDelete());
 
         loadEvent();
@@ -264,6 +265,14 @@ public class EventDetailActivity extends AppCompatActivity {
     }
 
     // ---------- admin only ----------
+
+    // opens one of the survey screens and tells it which event we're on
+    private void openScreen(Class<?> screen) {
+        Intent intent = new Intent(this, screen);
+        intent.putExtra("eventId", eventId);
+        intent.putExtra("eventTitle", event != null ? event.title : "");
+        startActivity(intent);
+    }
 
     private void confirmDelete() {
         new AlertDialog.Builder(this)
