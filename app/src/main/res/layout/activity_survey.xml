@@ -23,7 +23,7 @@
             android:text="Your feedback helps local organisers improve. It only takes a minute."
             android:textColor="@color/text_secondary" />
 
-        <!-- only shows if there's no survey -->
+        <!-- only shows if there's no survey or they already answered -->
         <TextView
             android:id="@+id/messageText"
             android:layout_width="match_parent"

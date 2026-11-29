@@ -55,12 +55,29 @@ public class SurveyActivity extends AppCompatActivity {
         submitButton = findViewById(R.id.submitButton);
         submitButton.setOnClickListener(v -> submit());
 
-        loadSurvey();
+        checkIfAlreadyAnswered();
     }
 
     // the response doc id is eventId_userId so each person only has one answer per survey
     private String responseId() {
         return eventId + "_" + uid;
+    }
+
+    // if their response doc already exists they've answered before, so just say thanks
+    // instead of showing the form again (the security rules wouldn't let them change it anyway)
+    private void checkIfAlreadyAnswered() {
+        db.collection("responses").document(responseId()).get()
+                .addOnSuccessListener(doc -> {
+                    if (doc.exists()) {
+                        messageText.setText("You've already given feedback for this event. Thank you!");
+                        messageText.setVisibility(View.VISIBLE);
+                        submitButton.setVisibility(View.GONE);
+                    } else {
+                        loadSurvey();
+                    }
+                })
+                // if the check fails for some reason just show the survey anyway
+                .addOnFailureListener(e -> loadSurvey());
     }
 
     private void loadSurvey() {
