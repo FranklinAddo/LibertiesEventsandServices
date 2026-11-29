@@ -25,7 +25,8 @@ import com.example.libertieseventsandservices.model.Subscription;
 
 // Shows everything about one event.
 // Users can subscribe (and get a reminder), add it to their phone's calendar,
-// get directions, share it and give feedback. Admins also get buttons to make a survey and delete the event.
+// get directions, share it and give feedback. Admins also get buttons to make a survey,
+// see the survey results and delete the event.
 public class EventDetailActivity extends AppCompatActivity {
 
     private FirebaseFirestore db;
@@ -36,7 +37,7 @@ public class EventDetailActivity extends AppCompatActivity {
 
     private TextView typeText, titleText, whenText, scheduleText, whereText,
             organiserText, priceText, spacesText, descriptionText;
-    private Button subscribeButton, surveyButton, createSurveyButton;
+    private Button subscribeButton, surveyButton, createSurveyButton, resultsButton;
     private View adminSection;
 
     @Override
@@ -69,6 +70,7 @@ public class EventDetailActivity extends AppCompatActivity {
         subscribeButton = findViewById(R.id.subscribeButton);
         surveyButton = findViewById(R.id.surveyButton);
         createSurveyButton = findViewById(R.id.createSurveyButton);
+        resultsButton = findViewById(R.id.resultsButton);
         adminSection = findViewById(R.id.adminSection);
 
         // same button does both, depending on if they're already subscribed
@@ -81,6 +83,7 @@ public class EventDetailActivity extends AppCompatActivity {
         findViewById(R.id.shareButton).setOnClickListener(v -> shareEvent());
         surveyButton.setOnClickListener(v -> openScreen(SurveyActivity.class));
         createSurveyButton.setOnClickListener(v -> openScreen(CreateSurveyActivity.class));
+        resultsButton.setOnClickListener(v -> openScreen(SurveyResultsActivity.class));
         findViewById(R.id.deleteButton).setOnClickListener(v -> confirmDelete());
     }
 
@@ -143,6 +146,7 @@ public class EventDetailActivity extends AppCompatActivity {
         // only one survey per event, so hide the create button once it has one
         surveyButton.setVisibility(event.hasSurvey ? View.VISIBLE : View.GONE);
         createSurveyButton.setVisibility(event.hasSurvey ? View.GONE : View.VISIBLE);
+        resultsButton.setVisibility(event.hasSurvey ? View.VISIBLE : View.GONE);
     }
 
     private void checkIfAdmin() {

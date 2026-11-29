@@ -140,6 +140,14 @@
                 android:text="Create feedback survey" />
 
             <Button
+                android:id="@+id/resultsButton"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="See survey results"
+                android:visibility="gone" />
+
+            <Button
                 android:id="@+id/deleteButton"
                 style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="match_parent"
