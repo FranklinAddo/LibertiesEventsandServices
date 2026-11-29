@@ -25,7 +25,7 @@ import com.example.libertieseventsandservices.model.Subscription;
 
 // Shows everything about one event.
 // Users can subscribe (and get a reminder), add it to their phone's calendar,
-// get directions and share it. Admins also get buttons to make a survey and delete the event.
+// get directions, share it and give feedback. Admins also get buttons to make a survey and delete the event.
 public class EventDetailActivity extends AppCompatActivity {
 
     private FirebaseFirestore db;
@@ -36,7 +36,7 @@ public class EventDetailActivity extends AppCompatActivity {
 
     private TextView typeText, titleText, whenText, scheduleText, whereText,
             organiserText, priceText, spacesText, descriptionText;
-    private Button subscribeButton, createSurveyButton;
+    private Button subscribeButton, surveyButton, createSurveyButton;
     private View adminSection;
 
     @Override
@@ -67,6 +67,7 @@ public class EventDetailActivity extends AppCompatActivity {
         spacesText = findViewById(R.id.spacesText);
         descriptionText = findViewById(R.id.descriptionText);
         subscribeButton = findViewById(R.id.subscribeButton);
+        surveyButton = findViewById(R.id.surveyButton);
         createSurveyButton = findViewById(R.id.createSurveyButton);
         adminSection = findViewById(R.id.adminSection);
 
@@ -78,6 +79,7 @@ public class EventDetailActivity extends AppCompatActivity {
         findViewById(R.id.calendarButton).setOnClickListener(v -> addToPhoneCalendar());
         findViewById(R.id.directionsButton).setOnClickListener(v -> openDirections());
         findViewById(R.id.shareButton).setOnClickListener(v -> shareEvent());
+        surveyButton.setOnClickListener(v -> openScreen(SurveyActivity.class));
         createSurveyButton.setOnClickListener(v -> openScreen(CreateSurveyActivity.class));
         findViewById(R.id.deleteButton).setOnClickListener(v -> confirmDelete());
     }
@@ -137,7 +139,9 @@ public class EventDetailActivity extends AppCompatActivity {
         }
         descriptionText.setText(event.description);
 
+        // Give feedback only shows if the event has a survey.
         // only one survey per event, so hide the create button once it has one
+        surveyButton.setVisibility(event.hasSurvey ? View.VISIBLE : View.GONE);
         createSurveyButton.setVisibility(event.hasSurvey ? View.GONE : View.VISIBLE);
     }
 
@@ -276,7 +280,7 @@ public class EventDetailActivity extends AppCompatActivity {
         }
     }
 
-    // ---------- admin only ----------
+    // ---------- survey screens ----------
 
     // opens one of the survey screens and tells it which event we're on
     private void openScreen(Class<?> screen) {
@@ -285,6 +289,8 @@ public class EventDetailActivity extends AppCompatActivity {
         intent.putExtra("eventTitle", event != null ? event.title : "");
         startActivity(intent);
     }
+
+    // ---------- admin only ----------
 
     private void confirmDelete() {
         new AlertDialog.Builder(this)

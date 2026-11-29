@@ -45,6 +45,7 @@
             android:name=".AddEventActivity"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".CreateSurveyActivity" />
+        <activity android:name=".SurveyActivity" />
 
         <!-- gets the alarm and shows the reminder notification -->
         <receiver

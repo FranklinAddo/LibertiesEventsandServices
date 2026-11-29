@@ -103,7 +103,17 @@
             android:layout_height="52dp"
             android:text="Share with a friend" />
 
-        <!-- Only visible to admins -->
+        <!-- only shows when the event has a survey -->
+        <Button
+            android:id="@+id/surveyButton"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:text="Give feedback (survey)"
+            android:visibility="gone" />
+
+        <!-- only admins see this box -->
         <LinearLayout
             android:id="@+id/adminSection"
             android:layout_width="match_parent"
