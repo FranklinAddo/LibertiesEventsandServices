@@ -66,6 +66,16 @@
             </LinearLayout>
         </LinearLayout>
 
+        <!-- hidden in the code if the event has no accessibility info -->
+        <TextView
+            android:id="@+id/accessLabel"
+            style="@style/DetailLabel"
+            android:text="ACCESSIBILITY" />
+        <TextView
+            android:id="@+id/accessText"
+            style="@style/DetailValue"
+            android:textColor="@color/liberties_green" />
+
         <TextView style="@style/DetailLabel" android:text="ABOUT" />
         <TextView
             android:id="@+id/descriptionText"

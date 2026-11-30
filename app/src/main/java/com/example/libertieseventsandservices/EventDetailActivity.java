@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.CalendarContract;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
@@ -36,7 +37,8 @@ public class EventDetailActivity extends AppCompatActivity {
     private boolean isSubscribed = false;
 
     private TextView typeText, titleText, whenText, scheduleText, whereText,
-            organiserText, priceText, spacesText, descriptionText;
+            organiserText, priceText, spacesText, descriptionText,
+            accessLabel, accessText;
     private Button subscribeButton, surveyButton, createSurveyButton, resultsButton;
     private View adminSection;
 
@@ -67,6 +69,8 @@ public class EventDetailActivity extends AppCompatActivity {
         priceText = findViewById(R.id.priceText);
         spacesText = findViewById(R.id.spacesText);
         descriptionText = findViewById(R.id.descriptionText);
+        accessLabel = findViewById(R.id.accessLabel);
+        accessText = findViewById(R.id.accessText);
         subscribeButton = findViewById(R.id.subscribeButton);
         surveyButton = findViewById(R.id.surveyButton);
         createSurveyButton = findViewById(R.id.createSurveyButton);
@@ -141,6 +145,17 @@ public class EventDetailActivity extends AppCompatActivity {
             spacesText.setText(event.subscriberCount + " people going");
         }
         descriptionText.setText(event.description);
+
+        // accessibility info from the json, e.g. "Wheelchair Accessible · Hearing Loop".
+        // events added through the app don't have any so the section gets hidden for them
+        if (event.accessibility != null && !event.accessibility.isEmpty()) {
+            accessText.setText(TextUtils.join("  ·  ", event.accessibility));
+            accessLabel.setVisibility(View.VISIBLE);
+            accessText.setVisibility(View.VISIBLE);
+        } else {
+            accessLabel.setVisibility(View.GONE);
+            accessText.setVisibility(View.GONE);
+        }
 
         // Give feedback only shows if the event has a survey.
         // only one survey per event, so hide the create button once it has one
