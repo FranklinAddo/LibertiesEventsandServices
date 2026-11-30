@@ -7,7 +7,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -67,18 +66,6 @@ public class ProfileFragment extends Fragment {
 
         Button logoutButton = view.findViewById(R.id.logoutButton);
         logoutButton.setOnClickListener(v -> logout());
-
-        Button sampleDataButton = view.findViewById(R.id.sampleDataButton);
-        sampleDataButton.setOnClickListener(v -> {
-            sampleDataButton.setEnabled(false);
-            SampleData.addSampleEvents(uid, success -> {
-                if (!isAdded()) return;
-                sampleDataButton.setEnabled(true);
-                Toast.makeText(getContext(), success
-                        ? "Sample Liberties events added"
-                        : "Could not add sample events", Toast.LENGTH_LONG).show();
-            });
-        });
     }
 
     // onResume so the list updates when you come back from an event you just subscribed to

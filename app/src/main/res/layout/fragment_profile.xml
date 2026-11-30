@@ -64,15 +64,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Use the \'Add event\' button on What\'s on to publish events, or load some example ones below." />
-
-                <Button
-                    android:id="@+id/sampleDataButton"
-                    style="@style/Widget.Material3.Button.TonalButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Add sample Liberties events" />
+                    android:text="You are an administrator. The events in community_events.json are loaded into Firebase automatically, and you can add more with the \'Add event\' button on What\'s on." />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

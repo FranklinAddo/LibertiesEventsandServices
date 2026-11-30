@@ -1,6 +1,8 @@
 package com.example.libertieseventsandservices.model;
 
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 /**
  * One event or service. Stored in Firestore in the "events" collection.
@@ -27,6 +29,8 @@ public class Event {
     public boolean hasSurvey;
     public String createdBy;       // uid of the admin who added it
     public Date createdAt;
+    // e.g. "Wheelchair Accessible", "Hearing Loop" - added for the imported community events
+    public List<String> accessibility = new ArrayList<>();
 
     public Event() {
         // Needed by Firestore

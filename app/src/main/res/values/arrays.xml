@@ -11,5 +11,12 @@
         <item>Health &amp; Wellbeing</item>
         <item>Local Business</item>
         <item>Support Service</item>
+        <!-- extra categories used in community_events.json -->
+        <item>Education &amp; Skills</item>
+        <item>Environment &amp; Volunteering</item>
+        <item>Sustainability &amp; Makers</item>
+        <item>Family &amp; Youth</item>
+        <item>Advice &amp; Support</item>
+        <item>Social &amp; Integration</item>
     </string-array>
 </resources>

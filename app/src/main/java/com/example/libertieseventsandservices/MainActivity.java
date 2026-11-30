@@ -7,6 +7,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
@@ -23,9 +24,11 @@ import com.example.libertieseventsandservices.model.AppUser;
 
 // Home screen of the app. The bottom bar switches between the tabs
 // (What's on, Map, Calendar and Me). Admins also get an Add event button.
+// The events from community_events.json get loaded into firebase automatically here.
 public class MainActivity extends AppCompatActivity {
 
     private ExtendedFloatingActionButton addEventButton;
+    private BottomNavigationView bottomNav;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,7 +52,7 @@ public class MainActivity extends AppCompatActivity {
         addEventButton.setOnClickListener(v ->
                 startActivity(new Intent(this, AddEventActivity.class)));
 
-        BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
+        bottomNav = findViewById(R.id.bottomNav);
         bottomNav.setOnItemSelectedListener(item -> {
             showScreen(item);
             return true;
@@ -95,7 +98,28 @@ public class MainActivity extends AppCompatActivity {
                     }
                     // only show the add button to admins
                     addEventButton.setVisibility(CurrentUser.isAdmin ? View.VISIBLE : View.GONE);
+
+                    // only admins are allowed to write events (see firestore.rules),
+                    // so the json gets loaded in when an admin opens the app
+                    if (CurrentUser.isAdmin) {
+                        loadEventsFromJson(uid);
+                    }
                 });
+    }
+
+    // copies the events from assets/community_events.json into firestore, like reading
+    // recipes.json in the recipe lab. EventImporter skips any that are already there,
+    // so after the first time this doesn't add anything
+    private void loadEventsFromJson(String uid) {
+        EventImporter.importEvents(this, uid, (added, error) -> {
+            if (added > 0) {
+                Toast.makeText(this, added + " community events loaded", Toast.LENGTH_SHORT).show();
+                // reload whatever tab is open so the new events show straight away
+                showScreen(bottomNav.getMenu().findItem(bottomNav.getSelectedItemId()));
+            } else if (added < 0) {
+                Toast.makeText(this, "Couldn't load the community events: " + error, Toast.LENGTH_LONG).show();
+            }
+        });
     }
 
     // Android 13+ asks the user before an app can show notifications
