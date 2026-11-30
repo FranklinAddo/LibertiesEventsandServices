@@ -8,6 +8,8 @@ import android.os.Bundle;
 import android.util.Patterns;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.LinearLayout;
 import android.widget.RadioGroup;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -22,6 +24,7 @@ import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
@@ -32,13 +35,14 @@ import java.util.concurrent.Executors;
 import com.example.libertieseventsandservices.model.Event;
 
 // Admin screen for adding a new event or service.
-// The form is split into 4 parts: what, where, when, and price/places
+// The form is split into 5 parts: what, where, when, price/places and accessibility
 public class AddEventActivity extends AppCompatActivity {
 
     private TextInputEditText titleInput, descriptionInput, organiserInput, emailInput,
             addressInput, scheduleInput, priceInput, capacityInput;
     private RadioGroup typeGroup;
     private Spinner categorySpinner;
+    private LinearLayout accessibilityGroup;
     private TextView locationStatusText;
     private Button startButton, endButton, saveButton;
 
@@ -70,6 +74,7 @@ public class AddEventActivity extends AppCompatActivity {
         capacityInput = findViewById(R.id.capacityInput);
         typeGroup = findViewById(R.id.typeGroup);
         categorySpinner = findViewById(R.id.categorySpinner);
+        accessibilityGroup = findViewById(R.id.accessibilityGroup);
         locationStatusText = findViewById(R.id.locationStatusText);
         startButton = findViewById(R.id.startButton);
         endButton = findViewById(R.id.endButton);
@@ -238,6 +243,7 @@ public class AddEventActivity extends AppCompatActivity {
         event.schedule = text(scheduleInput);
         event.price = price;
         event.capacity = capacity;
+        event.accessibility = getTickedAccessibility();
         event.subscriberCount = 0;
         event.hasSurvey = false;
         event.createdBy = FirebaseAuth.getInstance().getUid();
@@ -253,6 +259,21 @@ public class AddEventActivity extends AppCompatActivity {
                     saveButton.setEnabled(true);
                     toast("Could not save: " + e.getMessage());
                 });
+    }
+
+    // goes through every checkbox in the accessibility section and keeps the ticked ones.
+    // the checkbox text is what gets saved, e.g. "Wheelchair Accessible"
+    private List<String> getTickedAccessibility() {
+        List<String> ticked = new ArrayList<>();
+        for (int i = 0; i < accessibilityGroup.getChildCount(); i++) {
+            if (accessibilityGroup.getChildAt(i) instanceof CheckBox) {
+                CheckBox box = (CheckBox) accessibilityGroup.getChildAt(i);
+                if (box.isChecked()) {
+                    ticked.add(box.getText().toString());
+                }
+            }
+        }
+        return ticked;
     }
 
     // small helper so I don't have to write String.valueOf(...).trim() every time
