@@ -19,9 +19,8 @@ import java.util.List;
 import com.example.libertieseventsandservices.model.Survey;
 import com.example.libertieseventsandservices.model.SurveyQuestion;
 
-// Admin screen for writing the feedback survey for an event.
-// Each question is either a 1-5 star rating or a written answer.
-// When the admin publishes it, it gets saved to firestore at surveys/{eventId}.
+// Admin screen for writing the feedback survey for an event
+// When the admin publishes it, it gets saved to firestore at surveys
 public class CreateSurveyActivity extends AppCompatActivity {
 
     private final List<SurveyQuestion> questions = new ArrayList<>();
@@ -68,7 +67,7 @@ public class CreateSurveyActivity extends AppCompatActivity {
         String type = answerTypeGroup.getCheckedRadioButtonId() == R.id.answerWritten
                 ? SurveyQuestion.TYPE_TEXT : SurveyQuestion.TYPE_RATING;
         questions.add(new SurveyQuestion(text, type));
-        questionInput.setText("");   // clear the box for the next one
+        questionInput.setText("");
         showQuestions();
     }
 
@@ -90,13 +89,12 @@ public class CreateSurveyActivity extends AppCompatActivity {
             SurveyQuestion q = questions.get(i);
             String kind = SurveyQuestion.TYPE_RATING.equals(q.type) ? "1–5 stars" : "written answer";
 
-            // making the TextView in code because the number of questions changes
             TextView row = new TextView(this);
             row.setText((i + 1) + ". " + q.text + "\n     (" + kind + ")");
             row.setTextSize(16);
             row.setPadding(0, 16, 0, 16);
 
-            final int index = i;   // has to be final to use it inside the lambda
+            final int index = i;
             row.setOnLongClickListener(v -> {
                 questions.remove(index);
                 showQuestions();
@@ -114,7 +112,7 @@ public class CreateSurveyActivity extends AppCompatActivity {
             Toast.makeText(this, "Add at least one question", Toast.LENGTH_SHORT).show();
             return;
         }
-        saveButton.setEnabled(false);   // stops it being saved twice by double tapping
+        saveButton.setEnabled(false);
 
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         Survey survey = new Survey(eventId, eventTitle, questions);
