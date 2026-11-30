@@ -17,7 +17,8 @@ import com.example.libertieseventsandservices.model.SurveyQuestion;
 import com.example.libertieseventsandservices.model.SurveyResponse;
 
 // Admin screen that sums up all the survey answers for an event.
-// For each star question it works out the average rating.
+// Star questions show the average and how many people gave each number of stars,
+// written questions list everyone's answers.
 public class SurveyResultsActivity extends AppCompatActivity {
 
     private FirebaseFirestore db;
@@ -74,13 +75,16 @@ public class SurveyResultsActivity extends AppCompatActivity {
             sb.append(q + 1).append(". ").append(question.text).append("\n");
 
             if (SurveyQuestion.TYPE_RATING.equals(question.type)) {
-                // add up the stars for this question across everyone who answered
+                // add up the stars for this question across everyone who answered.
+                // starCounts[3] = how many people gave 3 stars (index 0 isn't used)
+                int[] starCounts = new int[6];
                 int total = 0, count = 0;
                 for (SurveyResponse r : responses) {
                     if (q < r.answers.size()) {
                         try {
                             int stars = Integer.parseInt(r.answers.get(q));
                             if (stars >= 1 && stars <= 5) {
+                                starCounts[stars]++;
                                 total += stars;
                                 count++;
                             }
@@ -94,9 +98,21 @@ public class SurveyResultsActivity extends AppCompatActivity {
                 } else {
                     sb.append(String.format(Locale.getDefault(),
                             "   Average: %.1f / 5 from %d ratings\n", (double) total / count, count));
+                    // 5 stars at the top down to 1, like a review page
+                    for (int stars = 5; stars >= 1; stars--) {
+                        sb.append("   ").append(stars).append("★  ").append(starCounts[stars]).append("\n");
+                    }
                 }
             } else {
-                sb.append("   (written answers - coming in the next step)\n");
+                // written question - list every answer that isn't blank
+                int written = 0;
+                for (SurveyResponse r : responses) {
+                    if (q < r.answers.size() && !r.answers.get(q).isEmpty()) {
+                        sb.append("   • ").append(r.answers.get(q)).append("\n");
+                        written++;
+                    }
+                }
+                if (written == 0) sb.append("   No written answers yet\n");
             }
             sb.append("\n");
         }
