@@ -13,7 +13,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.auth.FirebaseAuth;
 
-/** First screen: log in with email + password (Firebase Authentication). */
+// First screen: log in with email and password
 public class LoginActivity extends AppCompatActivity {
 
     private FirebaseAuth auth;
@@ -26,7 +26,6 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         auth = FirebaseAuth.getInstance();
 
-        // Already logged in from last time? Go straight to the main screen.
         if (auth.getCurrentUser() != null) {
             openMainScreen();
             return;
