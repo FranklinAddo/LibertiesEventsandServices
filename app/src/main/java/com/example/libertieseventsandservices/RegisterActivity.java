@@ -16,12 +16,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 
 import com.example.libertieseventsandservices.model.AppUser;
 
-/**
- * Create a new account. Firebase Authentication stores the email/password,
- * and we also save a users/{uid} document in Firestore with the name and role.
- * Every new account is a normal "user". An admin is made by changing role to "admin"
- * in the Firebase console.
- */
+// Create a new account. Firebase Authentication stores the email/password
 public class RegisterActivity extends AppCompatActivity {
 
     private TextInputEditText nameInput, emailInput, passwordInput, confirmInput;
@@ -82,7 +77,7 @@ public class RegisterActivity extends AppCompatActivity {
                 return;
             }
 
-            // Save the profile in Firestore: users/{uid}
+            // Save the profile in Firestore
             String uid = auth.getCurrentUser().getUid();
             AppUser user = new AppUser(uid, name, email, "user");
             FirebaseFirestore.getInstance().collection("users").document(uid).set(user)
