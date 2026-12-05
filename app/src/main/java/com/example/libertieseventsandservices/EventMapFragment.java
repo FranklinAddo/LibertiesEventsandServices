@@ -24,8 +24,6 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.example.libertieseventsandservices.model.Event;
 
 // The "Map" tab. It shows every upcoming event as a pin (marker) on a google map.
-// Done the same way as the "Waiting for Map to load" slide in lecture 6:
-// getMapAsync -> onMapReady -> onMapLoaded
 public class EventMapFragment extends Fragment
         implements OnMapReadyCallback, GoogleMap.OnMapLoadedCallback {
 
@@ -45,14 +43,14 @@ public class EventMapFragment extends Fragment
         // find the map fragment from the layout (like the slide, but it's a SupportMapFragment
         // and getChildFragmentManager because the map is inside this tab, which is a fragment)
         SupportMapFragment mf = (SupportMapFragment) getChildFragmentManager().findFragmentById(R.id.map);
-        mf.getMapAsync(this);   // calls onMapReady when loaded
+        mf.getMapAsync(this);
     }
 
     // map is loaded but not laid out yet
     @Override
     public void onMapReady(@NonNull GoogleMap googleMap) {
         map = googleMap;
-        map.setOnMapLoadedCallback(this);   // calls onMapLoaded when layout done
+        map.setOnMapLoadedCallback(this);
     }
 
     // map is fully drawn now, so this is where the camera and markers go
@@ -80,7 +78,7 @@ public class EventMapFragment extends Fragment
     private void loadEvents() {
         FirebaseFirestore.getInstance().collection("events").get()
                 .addOnSuccessListener(snapshot -> {
-                    map.clear();   // removes all the old markers first
+                    map.clear();
 
                     for (DocumentSnapshot doc : snapshot.getDocuments()) {
                         Event event = doc.toObject(Event.class);
@@ -95,13 +93,11 @@ public class EventMapFragment extends Fragment
                             colour = BitmapDescriptorFactory.HUE_AZURE;
                         }
 
-                        // same as the "Placing Markers" slide: position + title (+ a colour icon)
                         Marker mark = map.addMarker(new MarkerOptions()
                                 .position(new LatLng(event.latitude, event.longitude))
                                 .title(event.title)
                                 .icon(BitmapDescriptorFactory.defaultMarker(colour)));
 
-                        // remember which event this marker is for, so the click can open it
                         mark.setTag(event.id);
                     }
                 });

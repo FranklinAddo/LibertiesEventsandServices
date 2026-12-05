@@ -22,9 +22,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 
 import com.example.libertieseventsandservices.model.AppUser;
 
-// Home screen of the app. The bottom bar switches between the tabs
-// (What's on, Map, Calendar and Me). Admins also get an Add event button.
-// The events from community_events.json get loaded into firebase automatically here.
+// Home screen of the app
 public class MainActivity extends AppCompatActivity {
 
     private ExtendedFloatingActionButton addEventButton;
@@ -34,7 +32,6 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // if nobody is logged in send them back to the login screen
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         if (user == null) {
             startActivity(new Intent(this, LoginActivity.class));
@@ -58,7 +55,6 @@ public class MainActivity extends AppCompatActivity {
             return true;
         });
 
-        // first time in -> show What's on. After a rotation just put the title back
         if (savedInstanceState == null) {
             showScreen(bottomNav.getMenu().findItem(R.id.nav_list));
         } else {
@@ -87,7 +83,7 @@ public class MainActivity extends AppCompatActivity {
         setTitle(item.getTitle());
     }
 
-    // reads users/{uid} from Firestore to check if this person is an admin
+    // reads users from Firestore to check if this person is an admin
     private void loadUserRole(String uid) {
         FirebaseFirestore.getInstance().collection("users").document(uid).get()
                 .addOnSuccessListener(doc -> {
@@ -96,11 +92,8 @@ public class MainActivity extends AppCompatActivity {
                         CurrentUser.name = appUser.name;
                         CurrentUser.isAdmin = "admin".equals(appUser.role);
                     }
-                    // only show the add button to admins
                     addEventButton.setVisibility(CurrentUser.isAdmin ? View.VISIBLE : View.GONE);
 
-                    // only admins are allowed to write events (see firestore.rules),
-                    // so the json gets loaded in when an admin opens the app
                     if (CurrentUser.isAdmin) {
                         loadEventsFromJson(uid);
                     }
@@ -122,7 +115,6 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    // Android 13+ asks the user before an app can show notifications
     private void askForNotificationPermission() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
                 && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)

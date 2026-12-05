@@ -16,9 +16,7 @@ import com.example.libertieseventsandservices.model.Survey;
 import com.example.libertieseventsandservices.model.SurveyQuestion;
 import com.example.libertieseventsandservices.model.SurveyResponse;
 
-// Admin screen that sums up all the survey answers for an event.
-// Star questions show the average and how many people gave each number of stars,
-// written questions list everyone's answers.
+// Admin screen that sums up all the survey answers for an event
 public class SurveyResultsActivity extends AppCompatActivity {
 
     private FirebaseFirestore db;
@@ -42,7 +40,7 @@ public class SurveyResultsActivity extends AppCompatActivity {
         loadResults();
     }
 
-    // first get the survey (for the questions), then all the responses for this event
+    // first get the survey, then all the responses for this event
     private void loadResults() {
         db.collection("surveys").document(eventId).get().addOnSuccessListener(surveyDoc -> {
             Survey survey = surveyDoc.toObject(Survey.class);
@@ -75,8 +73,6 @@ public class SurveyResultsActivity extends AppCompatActivity {
             sb.append(q + 1).append(". ").append(question.text).append("\n");
 
             if (SurveyQuestion.TYPE_RATING.equals(question.type)) {
-                // add up the stars for this question across everyone who answered.
-                // starCounts[3] = how many people gave 3 stars (index 0 isn't used)
                 int[] starCounts = new int[6];
                 int total = 0, count = 0;
                 for (SurveyResponse r : responses) {
@@ -89,7 +85,6 @@ public class SurveyResultsActivity extends AppCompatActivity {
                                 count++;
                             }
                         } catch (NumberFormatException ignored) {
-                            // skip anything that isn't a number
                         }
                     }
                 }
@@ -98,13 +93,11 @@ public class SurveyResultsActivity extends AppCompatActivity {
                 } else {
                     sb.append(String.format(Locale.getDefault(),
                             "   Average: %.1f / 5 from %d ratings\n", (double) total / count, count));
-                    // 5 stars at the top down to 1, like a review page
                     for (int stars = 5; stars >= 1; stars--) {
                         sb.append("   ").append(stars).append("★  ").append(starCounts[stars]).append("\n");
                     }
                 }
             } else {
-                // written question - list every answer that isn't blank
                 int written = 0;
                 for (SurveyResponse r : responses) {
                     if (q < r.answers.size() && !r.answers.get(q).isEmpty()) {
@@ -119,7 +112,6 @@ public class SurveyResultsActivity extends AppCompatActivity {
         return sb.toString();
     }
 
-    // back arrow at the top
     @Override
     public boolean onSupportNavigateUp() {
         finish();

@@ -146,8 +146,6 @@ public class EventDetailActivity extends AppCompatActivity {
         }
         descriptionText.setText(event.description);
 
-        // accessibility info from the json, e.g. "Wheelchair Accessible · Hearing Loop".
-        // events added through the app don't have any so the section gets hidden for them
         if (event.accessibility != null && !event.accessibility.isEmpty()) {
             accessText.setText(TextUtils.join("  ·  ", event.accessibility));
             accessLabel.setVisibility(View.VISIBLE);
@@ -157,8 +155,7 @@ public class EventDetailActivity extends AppCompatActivity {
             accessText.setVisibility(View.GONE);
         }
 
-        // Give feedback only shows if the event has a survey.
-        // only one survey per event, so hide the create button once it has one
+        // Give feedback only shows if the event has a survey
         surveyButton.setVisibility(event.hasSurvey ? View.VISIBLE : View.GONE);
         createSurveyButton.setVisibility(event.hasSurvey ? View.GONE : View.VISIBLE);
         resultsButton.setVisibility(event.hasSurvey ? View.VISIBLE : View.GONE);
@@ -205,8 +202,7 @@ public class EventDetailActivity extends AppCompatActivity {
         subscribeButton.setEnabled(false);
         Subscription subscription = new Subscription(uid, eventId, event.title, event.startTime);
 
-        // using a batch so both changes save together - either both work or neither does.
-        // that way the "people going" count can't get out of sync with the subscriptions
+        // using a batch so both changes save together
         WriteBatch batch = db.batch();
         batch.set(db.collection("subscriptions").document(subscriptionId()), subscription);
         batch.update(db.collection("events").document(eventId),
@@ -253,7 +249,7 @@ public class EventDetailActivity extends AppCompatActivity {
                 });
     }
 
-    // ---------- implicit intents: calendar, maps, share (like in Lab 2) ----------
+    // ---------- implicit intents: calendar, maps, share ----------
 
     // opens the phone's calendar app with the event already filled in
     private void addToPhoneCalendar() {

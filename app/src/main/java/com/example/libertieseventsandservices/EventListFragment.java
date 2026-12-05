@@ -45,7 +45,7 @@ import java.util.Locale;
 
 import com.example.libertieseventsandservices.model.Event;
 
-// The "What's on" tab (category view).
+// The "What's on" tab
 // Users can search, pick a category, and turn on "Near me" to only see events close to them.
 public class EventListFragment extends Fragment {
 
@@ -68,7 +68,6 @@ public class EventListFragment extends Fragment {
     private Location userLocation = null;
 
     // asks for location permission and gives back the answer
-    // (the app can't get the location without this from Android 6 up)
     private final ActivityResultLauncher<String[]> locationPermissionLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), result -> {
                 boolean fine = Boolean.TRUE.equals(result.get(Manifest.permission.ACCESS_FINE_LOCATION));
@@ -113,10 +112,9 @@ public class EventListFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        loadEvents();   // reload every time so new events show up
+        loadEvents();
     }
 
-    // gets all the events from firestore, soonest first, and keeps the ones that aren't over yet
     private void loadEvents() {
         progressBar.setVisibility(View.VISIBLE);
         FirebaseFirestore.getInstance().collection("events")
@@ -142,7 +140,6 @@ public class EventListFragment extends Fragment {
                 });
     }
 
-    // makes one chip for "All" plus one for each category in arrays.xml
     private void setupCategoryChips(ChipGroup chipGroup) {
         List<String> names = new ArrayList<>();
         names.add(ALL);
@@ -182,7 +179,7 @@ public class EventListFragment extends Fragment {
                 android.R.layout.simple_spinner_item, RADIUS_LABELS);
         spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         radiusSpinner.setAdapter(spinnerAdapter);
-        radiusSpinner.setSelection(1);   // 2 km by default, the Liberties is pretty small
+        radiusSpinner.setSelection(1);
         radiusSpinner.setEnabled(false);
 
         radiusSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -222,9 +219,7 @@ public class EventListFragment extends Fragment {
                 == PackageManager.PERMISSION_GRANTED;
     }
 
-    // asks the phone where it is right now. If that doesn't work (e.g. emulator with no
-    // location set) it just uses the middle of the Liberties instead so the filter still works
-    @SuppressLint("MissingPermission")   // permission is checked before this gets called
+    @SuppressLint("MissingPermission")
     private void findMyLocation() {
         resultCountText.setText("Finding your location…");
         FusedLocationProviderClient client = LocationServices.getFusedLocationProviderClient(requireActivity());
@@ -245,7 +240,7 @@ public class EventListFragment extends Fragment {
                 });
     }
 
-    // runs all 3 filters (category, search, distance) and then updates the list
+    // runs all 3 filters  and then updates the list
     private void applyFilters() {
         if (adapter == null) return;
         String search = String.valueOf(searchInput.getText()).toLowerCase(Locale.ROOT).trim();

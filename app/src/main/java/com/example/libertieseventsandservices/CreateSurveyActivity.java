@@ -19,8 +19,6 @@ import java.util.List;
 import com.example.libertieseventsandservices.model.Survey;
 import com.example.libertieseventsandservices.model.SurveyQuestion;
 
-// Admin screen for writing the feedback survey for an event
-// When the admin publishes it, it gets saved to firestore at surveys
 public class CreateSurveyActivity extends AppCompatActivity {
 
     private final List<SurveyQuestion> questions = new ArrayList<>();
@@ -39,7 +37,6 @@ public class CreateSurveyActivity extends AppCompatActivity {
         setTitle("Create survey");
         if (getSupportActionBar() != null) getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
-        // the event details screen sends these over in the intent
         eventId = getIntent().getStringExtra("eventId");
         eventTitle = getIntent().getStringExtra("eventTitle");
 
@@ -57,7 +54,6 @@ public class CreateSurveyActivity extends AppCompatActivity {
         saveButton.setOnClickListener(v -> saveSurvey());
     }
 
-    // adds whatever the admin typed in the box as a new question
     private void addTypedQuestion() {
         String text = String.valueOf(questionInput.getText()).trim();
         if (text.isEmpty()) {
@@ -71,7 +67,6 @@ public class CreateSurveyActivity extends AppCompatActivity {
         showQuestions();
     }
 
-    // quick starting point so the admin doesn't have to type everything out
     private void addStandardQuestions() {
         questions.add(new SurveyQuestion("How would you rate this event overall?", SurveyQuestion.TYPE_RATING));
         questions.add(new SurveyQuestion("How easy was it to find the venue?", SurveyQuestion.TYPE_RATING));
@@ -80,7 +75,6 @@ public class CreateSurveyActivity extends AppCompatActivity {
         showQuestions();
     }
 
-    // redraws the question list every time it changes. long press a question to remove it
     private void showQuestions() {
         questionsContainer.removeAllViews();
         noQuestionsText.setVisibility(questions.isEmpty() ? TextView.VISIBLE : TextView.GONE);
@@ -105,8 +99,6 @@ public class CreateSurveyActivity extends AppCompatActivity {
         }
     }
 
-    // saves the survey AND sets hasSurvey = true on the event, in one batch so both happen together.
-    // the survey doc uses the event id as its id, so there's only ever one survey per event
     private void saveSurvey() {
         if (questions.isEmpty()) {
             Toast.makeText(this, "Add at least one question", Toast.LENGTH_SHORT).show();
@@ -131,7 +123,6 @@ public class CreateSurveyActivity extends AppCompatActivity {
                 });
     }
 
-    // back arrow at the top
     @Override
     public boolean onSupportNavigateUp() {
         finish();

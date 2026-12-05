@@ -26,13 +26,9 @@ import java.util.TimeZone;
 
 import com.example.libertieseventsandservices.model.Event;
 
-// Reads community_events.json from the assets folder and saves the events into firestore.
-// The json has a different shape to my Event class so each one gets converted first.
-// It skips events that were already imported, so pressing the button twice doesn't make duplicates.
 public class EventImporter {
 
     public interface DoneListener {
-        // added = how many new events got saved, -1 if something went wrong
         void onDone(int added, String error);
     }
 
@@ -46,7 +42,6 @@ public class EventImporter {
         }
 
         FirebaseFirestore db = FirebaseFirestore.getInstance();
-        // get the ids that are already in firestore first so we can skip them
         db.collection("events").get()
                 .addOnSuccessListener(snapshot -> {
                     Set<String> existingIds = new HashSet<>();
@@ -57,9 +52,8 @@ public class EventImporter {
                     WriteBatch batch = db.batch();
                     int added = 0;
                     for (Event event : events) {
-                        if (existingIds.contains(event.id)) continue;   // already imported
+                        if (existingIds.contains(event.id)) continue;
                         event.createdBy = adminUid;
-                        // using the json's event_id as the document id
                         batch.set(db.collection("events").document(event.id), event);
                         added++;
                     }
@@ -76,7 +70,6 @@ public class EventImporter {
                 .addOnFailureListener(e -> listener.onDone(-1, e.getMessage()));
     }
 
-    // opens the file from app/src/main/assets and turns each json object into an Event
     private static List<Event> readJson(Context context) throws IOException, JSONException, ParseException {
         InputStream input = context.getAssets().open("community_events.json");
         byte[] bytes = new byte[input.available()];
@@ -92,7 +85,6 @@ public class EventImporter {
         return events;
     }
 
-    // converts one event from the json format into my Event class
     private static Event toEvent(JSONObject json) throws JSONException, ParseException {
         JSONObject org = json.getJSONObject("partner_organization");
         JSONObject time = json.getJSONObject("datetime");
@@ -107,27 +99,24 @@ public class EventImporter {
         event.organiser = org.getString("name");
         event.contactEmail = org.optString("contact_email", "");
 
-        // venue name + street + eircode all in the one address line
         event.address = place.getString("venue_name") + ", " + place.getString("address")
                 + " (" + place.optString("eircode", "") + ")";
         event.latitude = coords.getDouble("lat");
         event.longitude = coords.getDouble("lng");
 
-        // anything that repeats counts as a "Service", one-offs are "Event"
         String recurrence = time.optString("recurrence", "none");
         event.type = recurrence.equals("none") ? "Event" : "Service";
         event.schedule = recurrenceText(recurrence);
 
         Date start = parseDate(time.getString("start"));
         Date end = parseDate(time.getString("end"));
-        // some of the dates in the file are already over. for repeating ones I move them
-        // forward to the next session, otherwise they'd be hidden as "past" events
+
         long length = end.getTime() - start.getTime();
         event.startTime = nextSession(start, recurrence);
         event.endTime = new Date(event.startTime.getTime() + length);
 
         event.capacity = json.optInt("capacity", 0);
-        event.price = json.optBoolean("is_free", true) ? 0 : 5;   // the file only says free or not
+        event.price = json.optBoolean("is_free", true) ? 0 : 5;
 
         JSONArray access = json.optJSONArray("accessibility");
         if (access != null) {
@@ -142,15 +131,12 @@ public class EventImporter {
         return event;
     }
 
-    // the json dates look like "2026-11-24T10:30:00Z" - the Z means UTC time.
-    // using SimpleDateFormat because java.time needs Android 8 and my minSdk is 24 (Android 7)
     private static Date parseDate(String text) throws ParseException {
         SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US);
         format.setTimeZone(TimeZone.getTimeZone("UTC"));
         return format.parse(text);
     }
 
-    // keeps adding a week / 2 weeks / a month until the start date is in the future
     private static Date nextSession(Date start, String recurrence) {
         if (recurrence.equals("none")) return start;
         Calendar cal = Calendar.getInstance();
@@ -160,7 +146,7 @@ public class EventImporter {
             if (recurrence.equals("weekly")) cal.add(Calendar.DAY_OF_YEAR, 7);
             else if (recurrence.equals("biweekly")) cal.add(Calendar.DAY_OF_YEAR, 14);
             else if (recurrence.equals("monthly")) cal.add(Calendar.MONTH, 1);
-            else break;   // some other value I don't know, just leave it
+            else break;
         }
         return cal.getTime();
     }

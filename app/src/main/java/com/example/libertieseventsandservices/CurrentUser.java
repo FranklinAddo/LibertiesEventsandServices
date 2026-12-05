@@ -1,9 +1,6 @@
 package com.example.libertieseventsandservices;
 
-/**
- * Remembers the logged-in user's name and role while the app is open,
- * so every screen can check "is this person an admin?" without asking Firestore again
- */
+// Remembers the logged-in user's name and role while the app is open
 public class CurrentUser {
     public static String name = "";
     public static boolean isAdmin = false;

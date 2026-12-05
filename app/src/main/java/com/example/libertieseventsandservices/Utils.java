@@ -11,10 +11,9 @@ import java.util.Locale;
 
 import com.example.libertieseventsandservices.model.Event;
 
-/** Small helper methods used by several screens. */
+// Small helper methods used by several screens.
 public class Utils {
 
-    // Centre of The Liberties (around Thomas Street). Used when we can't get the phone's location.
     public static final double LIBERTIES_LAT = 53.3420;
     public static final double LIBERTIES_LNG = -6.2790;
 
@@ -45,13 +44,11 @@ public class Utils {
         return String.format(Locale.getDefault(), "€%.2f", price);
     }
 
-    /** True if the event has not finished yet. */
     public static boolean isUpcoming(Event event) {
         Date end = event.endTime != null ? event.endTime : event.startTime;
         return end != null && end.after(new Date());
     }
 
-    /** True if the date falls on the same calendar day as 'day'. */
     public static boolean isSameDay(Date date, Calendar day) {
         if (date == null) return false;
         Calendar other = Calendar.getInstance();
@@ -60,7 +57,6 @@ public class Utils {
                 && other.get(Calendar.DAY_OF_YEAR) == day.get(Calendar.DAY_OF_YEAR);
     }
 
-    /** Straight-line distance in kilometres between two points. */
     public static float distanceKm(double lat1, double lng1, double lat2, double lng2) {
         float[] results = new float[1];
         Location.distanceBetween(lat1, lng1, lat2, lng2, results);
@@ -71,7 +67,6 @@ public class Utils {
         return distanceKm(from.getLatitude(), from.getLongitude(), event.latitude, event.longitude);
     }
 
-    /** A Location object for the centre of The Liberties. */
     public static Location libertiesCentre() {
         Location location = new Location("default");
         location.setLatitude(LIBERTIES_LAT);
@@ -79,7 +74,6 @@ public class Utils {
         return location;
     }
 
-    /** Sorts events so the soonest is first. */
     public static void sortByStartTime(List<Event> events) {
         Collections.sort(events, (a, b) -> {
             if (a.startTime == null) return 1;

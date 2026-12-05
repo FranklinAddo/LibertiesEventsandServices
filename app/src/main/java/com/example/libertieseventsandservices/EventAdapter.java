@@ -16,11 +16,11 @@ import java.util.Locale;
 
 import com.example.libertieseventsandservices.model.Event;
 
-/** Shows a list of events as cards. Used by the List, Calendar and Me screens. */
+// Shows a list of events as cards. Used by the List, Calendar and Me screens
 public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHolder> {
 
     private List<Event> events = new ArrayList<>();
-    private Location userLocation;   // if set, we show "1.2 km away" on each card
+    private Location userLocation;
 
     public void setEvents(List<Event> newEvents) {
         events = newEvents;
@@ -47,7 +47,6 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         holder.categoryText.setText(event.type + " · " + event.category);
         holder.titleText.setText(event.title);
 
-        // Services usually repeat, so show their schedule if they have one
         if ("Service".equals(event.type) && event.schedule != null && !event.schedule.isEmpty()) {
             holder.dateText.setText(event.schedule);
         } else {
@@ -62,7 +61,6 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         holder.placeText.setText(place);
         holder.priceText.setText(Utils.formatPrice(event.price));
 
-        // Tap a card to open its details
         holder.itemView.setOnClickListener(v -> {
             Intent intent = new Intent(v.getContext(), EventDetailActivity.class);
             intent.putExtra("eventId", event.id);

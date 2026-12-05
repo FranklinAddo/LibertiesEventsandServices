@@ -13,13 +13,11 @@ import java.util.Date;
 import com.example.libertieseventsandservices.model.Event;
 
 // Sets up the reminder notification for 1 hour before an event.
-// AlarmManager wakes up ReminderReceiver at the right time, even if the app is closed.
 public class ReminderHelper {
 
     public static final String CHANNEL_ID = "event_reminders";
     private static final long ONE_HOUR = 60 * 60 * 1000L;
 
-    // Android 8+ needs a notification channel before you can show any notifications
     public static void createNotificationChannel(Context context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannel channel = new NotificationChannel(CHANNEL_ID,
@@ -35,11 +33,10 @@ public class ReminderHelper {
 
         long now = System.currentTimeMillis();
         long start = event.startTime.getTime();
-        if (start <= now) return;   // already started so no point reminding
+        if (start <= now) return;
 
         long remindAt = start - ONE_HOUR;
         if (remindAt < now) {
-            // less than an hour to go, so just remind them in 10 seconds
             remindAt = now + 10 * 1000;
         }
 
@@ -48,14 +45,11 @@ public class ReminderHelper {
                 makePendingIntent(context, event.id, event.title, event.startTime));
     }
 
-    // used when someone unsubscribes
     public static void cancelReminder(Context context, String eventId) {
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         alarmManager.cancel(makePendingIntent(context, eventId, "", null));
     }
 
-    // the same eventId always gives the same PendingIntent (same request code),
-    // that's how cancelReminder can find the alarm again later
     private static PendingIntent makePendingIntent(Context context, String eventId,
                                                    String title, Date start) {
         Intent intent = new Intent(context, ReminderReceiver.class);

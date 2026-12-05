@@ -12,7 +12,7 @@ import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 
-// AlarmManager calls this when it's time for a reminder, and it shows the notification
+// AlarmManager calls this when it's time for a reminder and it shows the notification
 public class ReminderReceiver extends BroadcastReceiver {
 
     @Override
@@ -22,7 +22,6 @@ public class ReminderReceiver extends BroadcastReceiver {
         String time = intent.getStringExtra("time");
         if (eventId == null) return;
 
-        // tapping the notification opens that event's details page
         Intent openIntent = new Intent(context, EventDetailActivity.class);
         openIntent.putExtra("eventId", eventId);
         openIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
@@ -37,7 +36,6 @@ public class ReminderReceiver extends BroadcastReceiver {
                 .setContentIntent(pendingIntent)
                 .setAutoCancel(true);
 
-        // on Android 13+ we're only allowed to show it if the user said yes to notifications
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
                 && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
                 != PackageManager.PERMISSION_GRANTED) {

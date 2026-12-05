@@ -28,7 +28,6 @@ import com.example.libertieseventsandservices.model.AppUser;
 import com.example.libertieseventsandservices.model.Event;
 
 // The "Me" tab - shows the user's details, the events they subscribed to, and a log out button.
-// Admins also get an extra card with admin tools.
 public class ProfileFragment extends Fragment {
 
     private FirebaseFirestore db;
@@ -89,8 +88,6 @@ public class ProfileFragment extends Fragment {
         });
     }
 
-    // 2 steps: first get the ids of the events this user subscribed to,
-    // then load the events and only keep those ones
     private void loadSubscriptions() {
         db.collection("subscriptions").whereEqualTo("userId", uid).get()
                 .addOnSuccessListener(subSnapshot -> {
@@ -119,7 +116,6 @@ public class ProfileFragment extends Fragment {
     private void logout() {
         FirebaseAuth.getInstance().signOut();
         CurrentUser.clear();
-        // clear the back stack so pressing back doesn't go back into the app
         Intent intent = new Intent(getContext(), LoginActivity.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
