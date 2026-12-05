@@ -50,11 +50,9 @@ public class AddEventActivity extends AppCompatActivity {
     private Calendar startCal = null;
     private Calendar endCal = null;
 
-    // map position of the event, filled in by the Find on map button
     private double latitude, longitude;
     private boolean locationFound = false;
 
-    // geocoder can be slow so I run it on a background thread (same idea as Lab 3)
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     @Override
@@ -80,7 +78,6 @@ public class AddEventActivity extends AppCompatActivity {
         endButton = findViewById(R.id.endButton);
         saveButton = findViewById(R.id.saveButton);
 
-        // fill the category dropdown from arrays.xml
         ArrayAdapter<CharSequence> categoryAdapter = ArrayAdapter.createFromResource(this,
                 R.array.categories, android.R.layout.simple_spinner_item);
         categoryAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -92,9 +89,6 @@ public class AddEventActivity extends AppCompatActivity {
         saveButton.setOnClickListener(v -> saveEvent());
     }
 
-    // ---------- location ----------
-
-    // turns the typed address into latitude/longitude so the event can go on the map
     private void findLocation() {
         String address = String.valueOf(addressInput.getText()).trim();
         if (address.isEmpty()) {
@@ -110,9 +104,7 @@ public class AddEventActivity extends AppCompatActivity {
         executor.execute(() -> {
             Geocoder geocoder = new Geocoder(this, Locale.getDefault());
             try {
-                // adding "Dublin 8" so it doesn't find a street with the same name somewhere else
                 List<Address> results = geocoder.getFromLocationName(address + ", Dublin 8, Ireland", 1);
-                // can only change the UI on the main thread
                 runOnUiThread(() -> {
                     if (results != null && !results.isEmpty()) {
                         setLocation(results.get(0).getLatitude(), results.get(0).getLongitude());
@@ -138,7 +130,6 @@ public class AddEventActivity extends AppCompatActivity {
                 "✓ Location found (%.4f, %.4f)", lat, lng));
     }
 
-    // backup plan if the address can't be found - just drop the pin in the middle of the Liberties
     private void askToUseLibertiesCentre() {
         new AlertDialog.Builder(this)
                 .setTitle("Couldn't find that address")
@@ -149,9 +140,6 @@ public class AddEventActivity extends AppCompatActivity {
                 .show();
     }
 
-    // ---------- date and time ----------
-
-    // shows a date picker first, then a time picker straight after
     private void pickDateAndTime(boolean isStart) {
         Calendar initial = Calendar.getInstance();
         if (isStart && startCal != null) initial = startCal;
@@ -184,15 +172,12 @@ public class AddEventActivity extends AppCompatActivity {
         datePicker.show();
     }
 
-    // ---------- saving ----------
-
     private void saveEvent() {
         String title = text(titleInput);
         String description = text(descriptionInput);
         String organiser = text(organiserInput);
         String email = text(emailInput);
 
-        // check all the required fields first and stop at the first problem
         if (title.isEmpty()) { titleInput.setError("Title is required"); return; }
         if (description.isEmpty()) { descriptionInput.setError("Description is required"); return; }
         if (organiser.isEmpty()) { organiserInput.setError("Organiser is required"); return; }
@@ -212,7 +197,6 @@ public class AddEventActivity extends AppCompatActivity {
             return;
         }
 
-        // blank price = free, blank places = no limit
         double price;
         int capacity;
         try {
@@ -224,7 +208,6 @@ public class AddEventActivity extends AppCompatActivity {
         }
 
         FirebaseFirestore db = FirebaseFirestore.getInstance();
-        // make an empty document first so I know its id and can save it inside the event too
         DocumentReference ref = db.collection("events").document();
 
         Event event = new Event();
@@ -249,7 +232,7 @@ public class AddEventActivity extends AppCompatActivity {
         event.createdBy = FirebaseAuth.getInstance().getUid();
         event.createdAt = new Date();
 
-        saveButton.setEnabled(false);   // stops double taps saving it twice
+        saveButton.setEnabled(false);
         ref.set(event)
                 .addOnSuccessListener(unused -> {
                     toast("Published! People can now see " + title);
@@ -261,8 +244,6 @@ public class AddEventActivity extends AppCompatActivity {
                 });
     }
 
-    // goes through every checkbox in the accessibility section and keeps the ticked ones.
-    // the checkbox text is what gets saved, e.g. "Wheelchair Accessible"
     private List<String> getTickedAccessibility() {
         List<String> ticked = new ArrayList<>();
         for (int i = 0; i < accessibilityGroup.getChildCount(); i++) {
@@ -276,7 +257,6 @@ public class AddEventActivity extends AppCompatActivity {
         return ticked;
     }
 
-    // small helper so I don't have to write String.valueOf(...).trim() every time
     private String text(TextInputEditText input) {
         return String.valueOf(input.getText()).trim();
     }
@@ -291,7 +271,6 @@ public class AddEventActivity extends AppCompatActivity {
         executor.shutdown();
     }
 
-    // back arrow at the top
     @Override
     public boolean onSupportNavigateUp() {
         finish();

@@ -10,10 +10,12 @@
         android:layout_height="wrap_content"
         android:background="@color/liberties_green_light"
         android:padding="10dp"
-        android:text="Blue pin = event   ·   Green pin = service\nTap a pin, then its label, to see details."
+        android:text="Blue pin = event   ·   Green pin = service\nTap a pin to see the event."
         android:textColor="@color/liberties_green_dark"
         android:textSize="14sp" />
 
+    <!-- the map (lecture 6 "Map Fragment" slide). SupportMapFragment is the version
+         that works inside AppCompat and inside another fragment like this tab -->
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/map"
         android:name="com.google.android.gms.maps.SupportMapFragment"
