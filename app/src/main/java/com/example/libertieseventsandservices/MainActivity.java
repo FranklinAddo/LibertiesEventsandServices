@@ -40,7 +40,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_main);
-        Utils.fixEdgeToEdge(this, false);   
+        Utils.fixEdgeToEdge(this, false);
 
         // needed for the event reminders
         ReminderHelper.createNotificationChannel(this);
