@@ -51,7 +51,7 @@ public class Utils {
     }
 
     public static boolean isUpcoming(Event event) {
-        moveToNextSession(event);   // repeating events get their next date first
+        moveToNextSession(event);
         Date end = event.endTime != null ? event.endTime : event.startTime;
         return end != null && end.after(new Date());
     }
