@@ -1,11 +1,6 @@
 package com.example.libertieseventsandservices.model;
 
 import java.util.Date;
-
-/**
- * A user signed up to an event. Stored at subscriptions/{userId}_{eventId}
- * so one person can only subscribe once to each event.
- */
 public class Subscription {
     public String userId;
     public String eventId;
@@ -14,7 +9,7 @@ public class Subscription {
     public Date subscribedAt;
 
     public Subscription() {
-        // Needed by Firestore
+
     }
 
     public Subscription(String userId, String eventId, String eventTitle, Date eventStart) {

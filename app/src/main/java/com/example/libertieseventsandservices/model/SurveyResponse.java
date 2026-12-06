@@ -3,11 +3,6 @@ package com.example.libertieseventsandservices.model;
 import java.util.Date;
 import java.util.List;
 
-/**
- * One user's answers to a survey. Stored at responses/{eventId}_{userId}
- * so each person can only answer once.
- * answers.get(0) is the answer to question 1, and so on ("1"-"5" for rating questions).
- */
 public class SurveyResponse {
     public String eventId;
     public String userId;

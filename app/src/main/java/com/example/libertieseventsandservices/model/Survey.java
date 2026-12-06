@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-/** A feedback survey written by an admin. One per event, stored at surveys/{eventId}. */
+// A feedback survey written by an admin
 public class Survey {
     public String eventId;
     public String eventTitle;
