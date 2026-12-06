@@ -27,7 +27,7 @@ public class SurveyResultsActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_survey_results);
-        Utils.fixEdgeToEdge(this, true);   // stops the top being hidden behind the status bar
+        Utils.fixEdgeToEdge(this, true); 
         setTitle("Survey results");
         if (getSupportActionBar() != null) getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
