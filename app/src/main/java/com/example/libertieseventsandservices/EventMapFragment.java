@@ -23,7 +23,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 
 import com.example.libertieseventsandservices.model.Event;
 
-// The "Map" tab. It shows every upcoming event as a pin (marker) on a google map.
+// The "Map" tab. It shows every upcoming event as a pin on a google map
 public class EventMapFragment extends Fragment
         implements OnMapReadyCallback, GoogleMap.OnMapLoadedCallback {
 
@@ -40,8 +40,7 @@ public class EventMapFragment extends Fragment
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        // find the map fragment from the layout (like the slide, but it's a SupportMapFragment
-        // and getChildFragmentManager because the map is inside this tab, which is a fragment)
+        // find the map fragment from the layout
         SupportMapFragment mf = (SupportMapFragment) getChildFragmentManager().findFragmentById(R.id.map);
         mf.getMapAsync(this);
     }

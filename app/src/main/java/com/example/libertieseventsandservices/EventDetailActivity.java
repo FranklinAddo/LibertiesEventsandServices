@@ -57,7 +57,7 @@ public class EventDetailActivity extends AppCompatActivity {
         db = FirebaseFirestore.getInstance();
 
         setContentView(R.layout.activity_event_detail);
-        Utils.fixEdgeToEdge(this, true);   // stops the top being hidden behind the status bar
+        Utils.fixEdgeToEdge(this, true);
         setTitle("Event details");
         if (getSupportActionBar() != null) getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
@@ -111,7 +111,7 @@ public class EventDetailActivity extends AppCompatActivity {
                         finish();
                         return;
                     }
-                    Utils.moveToNextSession(event);   // show the next date for repeating events
+                    Utils.moveToNextSession(event);
                     showEvent();
                     checkSubscription();
                     checkIfAdmin();
@@ -170,8 +170,6 @@ public class EventDetailActivity extends AppCompatActivity {
         });
     }
 
-    // ---------- subscribing ----------
-
     // the subscription doc id is userId_eventId, so each person can only subscribe once
     private String subscriptionId() {
         return uid + "_" + eventId;
@@ -217,7 +215,6 @@ public class EventDetailActivity extends AppCompatActivity {
                     showEvent();
                     updateSubscribeButton();
                     ReminderHelper.scheduleReminder(this, event);
-                    // snackbar with a shortcut to add it to the calendar too
                     Snackbar.make(subscribeButton, "Subscribed! We'll remind you 1 hour before.",
                                     Snackbar.LENGTH_LONG)
                             .setAction("Add to calendar", v -> addToPhoneCalendar())
@@ -242,7 +239,7 @@ public class EventDetailActivity extends AppCompatActivity {
                     event.subscriberCount = Math.max(0, event.subscriberCount - 1);
                     showEvent();
                     updateSubscribeButton();
-                    ReminderHelper.cancelReminder(this, eventId);   // no reminder anymore
+                    ReminderHelper.cancelReminder(this, eventId);
                     Toast.makeText(this, "Unsubscribed", Toast.LENGTH_SHORT).show();
                 })
                 .addOnFailureListener(e -> {
@@ -250,8 +247,6 @@ public class EventDetailActivity extends AppCompatActivity {
                     Toast.makeText(this, "Could not unsubscribe", Toast.LENGTH_SHORT).show();
                 });
     }
-
-    // ---------- implicit intents: calendar, maps, share ----------
 
     // opens the phone's calendar app with the event already filled in
     private void addToPhoneCalendar() {
@@ -270,7 +265,7 @@ public class EventDetailActivity extends AppCompatActivity {
         tryToStart(intent, "No calendar app found");
     }
 
-    // opens google maps (or whatever maps app they have) at the event location
+    // opens google maps or what maps app they have at the event location
     private void openDirections() {
         if (event == null) return;
         Uri uri = Uri.parse("geo:" + event.latitude + "," + event.longitude
@@ -297,8 +292,6 @@ public class EventDetailActivity extends AppCompatActivity {
         }
     }
 
-    // ---------- survey screens ----------
-
     // opens one of the survey screens and tells it which event we're on
     private void openScreen(Class<?> screen) {
         Intent intent = new Intent(this, screen);
@@ -307,7 +300,6 @@ public class EventDetailActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
-    // ---------- admin only ----------
 
     private void confirmDelete() {
         new AlertDialog.Builder(this)
