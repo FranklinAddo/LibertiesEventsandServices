@@ -29,7 +29,7 @@ import com.example.libertieseventsandservices.model.Event;
 public class CalendarFragment extends Fragment {
 
     private final List<Event> allEvents = new ArrayList<>();
-    private final Calendar selectedDay = Calendar.getInstance();   // starts on today
+    private final Calendar selectedDay = Calendar.getInstance();
 
     private EventAdapter adapter;
     private TextView dayTitleText, emptyText, comingUpText;
@@ -101,10 +101,8 @@ public class CalendarFragment extends Fragment {
         emptyText.setVisibility(dayEvents.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
-    // the normal CalendarView can't put dots on days, so instead I list
-    // the next few days that have something on, so people know where to tap
     private void showComingUpDays() {
-        Set<String> days = new LinkedHashSet<>();   // keeps the order and no duplicates
+        Set<String> days = new LinkedHashSet<>();
         for (Event event : allEvents) {
             if (event.startTime != null) {
                 days.add(Utils.formatShortDay(event.startTime));
