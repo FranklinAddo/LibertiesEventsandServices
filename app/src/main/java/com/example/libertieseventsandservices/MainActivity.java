@@ -40,7 +40,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_main);
-        Utils.fixEdgeToEdge(this, false);   // stops the top being hidden behind the status bar
+        Utils.fixEdgeToEdge(this, false);   
 
         // needed for the event reminders
         ReminderHelper.createNotificationChannel(this);
@@ -101,9 +101,6 @@ public class MainActivity extends AppCompatActivity {
                 });
     }
 
-    // copies the events from assets/community_events.json into firestore, like reading
-    // recipes.json in the recipe lab. EventImporter skips any that are already there,
-    // so after the first time this doesn't add anything
     private void loadEventsFromJson(String uid) {
         EventImporter.importEvents(this, uid, (added, error) -> {
             if (added > 0) {
