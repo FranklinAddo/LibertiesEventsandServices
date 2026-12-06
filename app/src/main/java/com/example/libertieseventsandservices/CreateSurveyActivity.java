@@ -34,6 +34,7 @@ public class CreateSurveyActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_create_survey);
+        Utils.fixEdgeToEdge(this, true);   // stops the top being hidden behind the status bar
         setTitle("Create survey");
         if (getSupportActionBar() != null) getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 

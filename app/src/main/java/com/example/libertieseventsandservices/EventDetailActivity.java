@@ -57,6 +57,7 @@ public class EventDetailActivity extends AppCompatActivity {
         db = FirebaseFirestore.getInstance();
 
         setContentView(R.layout.activity_event_detail);
+        Utils.fixEdgeToEdge(this, true);   // stops the top being hidden behind the status bar
         setTitle("Event details");
         if (getSupportActionBar() != null) getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
@@ -110,6 +111,7 @@ public class EventDetailActivity extends AppCompatActivity {
                         finish();
                         return;
                     }
+                    Utils.moveToNextSession(event);   // show the next date for repeating events
                     showEvent();
                     checkSubscription();
                     checkIfAdmin();

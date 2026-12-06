@@ -39,6 +39,7 @@ public class SurveyActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_survey);
+        Utils.fixEdgeToEdge(this, true);   // stops the top being hidden behind the status bar
         setTitle("Give feedback");
         if (getSupportActionBar() != null) getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 

@@ -40,6 +40,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_main);
+        Utils.fixEdgeToEdge(this, false);   // stops the top being hidden behind the status bar
 
         // needed for the event reminders
         ReminderHelper.createNotificationChannel(this);

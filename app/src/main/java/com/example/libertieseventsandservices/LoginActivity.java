@@ -32,6 +32,7 @@ public class LoginActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_login);
+        Utils.fixEdgeToEdge(this, true);   // stops the top being hidden behind the status bar
         setTitle("Log in");
 
         emailInput = findViewById(R.id.emailInput);

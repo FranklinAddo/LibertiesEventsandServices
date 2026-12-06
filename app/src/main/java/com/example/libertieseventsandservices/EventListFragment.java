@@ -129,6 +129,8 @@ public class EventListFragment extends Fragment {
                             allEvents.add(event);
                         }
                     }
+                    // repeating events may have moved to a new date, so sort again
+                    Utils.sortByStartTime(allEvents);
                     progressBar.setVisibility(View.GONE);
                     applyFilters();
                 })
