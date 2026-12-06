@@ -12,16 +12,10 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <ImageView
-            android:layout_width="96dp"
-            android:layout_height="96dp"
-            android:contentDescription="@null"
-            android:src="@drawable/ic_app" />
-
+        <!-- just the app name at the top, no logo -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
             android:text="Liberties Events"
             android:textAppearance="?attr/textAppearanceHeadlineMedium"
             android:textColor="@color/liberties_green_dark" />
